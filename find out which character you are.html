@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title> What character are you ? </title>
+  <link rel="stylesheet" href="morethancss.css">
+  <style>
+    #question-container {
+      text-align: center;
+    }
+
+    #question-container button {
+      display: block;
+      width: min(80%, 420px);
+      min-height: 52px;
+      margin: 12px auto;
+      padding: 14px 24px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div id="quiz">
+<h1> What hero/villian are you? </h1>
+<p>Before you start the test i would like to thank you for trying out my website,it was for a school project but i ended up having so much fun (and i hope you did too) you can give me your opinion on my tiktok which is simplyradia15 by the way ! anyways thank you so much again sunshine.</p>
+<audio id="quiz-music" src= "Spandau Ballet - Gold (Best Parts W_ LYRICS) Booster Gold Theme Song.mp3" controls loop preload="auto">
+  Your browser does not support audio playback.
+</audio>
+<!-- Area where questions and buttons will appear-->
+ <div id="question-container"> </div>
+<h2 id="result"></h2>
+</div>
+
+<script>
+  const PERSONNAGES = {
+    "Batman": {
+      role: "Hero",
+      description: "You are Batman! Intelligent, resourceful, and always ready with a dramatic entrance.",
+      joke: "damn who hurted you (joking love batman).",
+      image: "batsy.webp",
+      background: "batman.jpg" 
+    },
+    "Wonder Woman": {
+      role: "Hero",
+      description: "You are Wonder Woman! Brave, compassionate, and ready to defend what is right.",
+      joke: "you are either feminine or feminist.",
+      image: "wonder.webp",
+      background: "wonderwoman.jpg"
+    },
+    "Starfire": {
+      role: "Hero",
+      description: "You are Starfire! Warm, energetic, loyal, and always ready to brighten the day.",
+      joke: "is your name mara by any chance?",
+      image: "kori.webp",
+      background: "starfire.jpg"
+    },
+    "The Joker": {
+      role: "Villain",
+      description: "You are The Joker! Chaotic, unpredictable, and an expert at dramatic surprises.",
+      joke: "I putted joker as a joke didn't expect someone to get it...",
+      image: "joker.webp",
+      background: "joker.jpg"
+    },
+    "Superman": {
+      role: "Hero",
+      description: "You are Superman! Hopeful, strong, dependable, and famously modest.",
+      joke: "You are the nicest person in the room, even when the room is on the moon.",
+      image: "super.webp",
+      background: "superman.jpg"
+    },
+    "Harley Quinn": {
+      role: "Villain",
+      description: "You are Harley Quinn! Playful, clever, and a professional at making fun look fashionable.",
+      joke: "You have a terrible taste in men. don't you?",
+      image: "harleyquinn.webp",
+      background: "harley.jpg"
+    },
+    "Nightwing": {
+      role: "Hero",
+      description: "You are Nightwing! Independent, agile, responsible, and very good at acrobatics.",
+      joke: "You have the face card of the family btw.",
+      image: "nightwing.webp",
+      background: "nightwing.jpg"
+    },
+    "Green Lantern": {
+      role: "Hero",
+      description: "You are Green Lantern! Courageous, imaginative, and powered by willpower.",
+      joke: "i bet you are very creative",
+      image: "green.jpg",
+      background: "lantern.jpg"
+    },
+    "Zatanna": {
+      role: "Hero",
+      description: "You are Zatanna! Mysterious, resourceful, and magically good at quick solutions.",
+      joke: "yo please use magic to make me pass my tests im begging you",
+      image: "zatanna.jpg",
+      background: "zaza.jpg"
+    },
+    "Catwoman": {
+      role: "Antihero",
+      description: "You are Catwoman! Clever, confident, and delightfully hard to pin down.",
+      joke: "(you are goated).",
+      image: "catwoman.jpg",
+      background: "selina.jpg"
+    },
+    "Lex Luthor": {
+      role: "Villain",
+      description: "You are Lex Luthor! Brilliant, ambitious, and always three business plans ahead.",
+      joke: "i have nothing to say about you you are just bald and rich",
+      image: "lex.jpg",
+      background: "Lexlex.jpg"
+    },
+    "Poison Ivy": {
+      role: "Villain",
+      description: "You are Poison Ivy! Passionate, intelligent, and a true defender of nature.",
+      joke: "you good with plants i guess",
+      image: "poison ivy.webp",
+      background: "ivy.jpg"
+    }
+  };
+
+  // Keep track of each character's score.
+  const scores = Object.fromEntries(Object.keys(PERSONNAGES).map(character => [character, 0]));
+
+ 
+  const questions = [
+    {
+      text: "How would you save the day?",
+      answers: [
+        { text: "Make a clever plan", character: "Batman" },
+        { text: "Fight bravely", character: "Wonder Woman" },
+        { text: "Use magic to find a surprising solution", character: "Zatanna" },
+        { text: "Turn the rules upside down", character: "The Joker" }
+      ]
+    },
+    {
+      text: "What is your biggest strength?",
+      answers: [
+        { text: "Intelligence and ambition", character: "Lex Luthor" },
+        { text: "Compassion", character: "Wonder Woman" },
+        { text: "Confidence and agility", character: "Catwoman" },
+        { text: "Pure determination", character: "Superman" }
+      ]
+    },
+    {
+      text: "Pick your favorite kind of mission.",
+      answers: [
+        { text: "A mysterious secret investigation", character: "Batman" },
+        { text: "A daring rescue", character: "Superman" },
+        { text: "A magical adventure", character: "Zatanna" },
+        { text: "An exciting rooftop heist", character: "Catwoman" }
+      ]
+    },
+    {
+      text: "How do you help your friends?",
+      answers: [
+        { text: "With a careful plan", character: "Nightwing" },
+        { text: "By listening and encouraging them", character: "Wonder Woman" },
+        { text: "With warmth and loyal support", character: "Starfire" },
+        { text: "With super-powered backup", character: "Superman" }
+      ]
+    },
+    {
+      text: "Choose a superpower.",
+      answers: [
+        { text: "Control over nature", character: "Poison Ivy" },
+        { text: "Magic", character: "Zatanna" },
+        { text: "Cosmic energy and flight", character: "Starfire" },
+        { text: "The power to create anything", character: "Green Lantern" }
+      ]
+    },
+    {
+      text: "What happens when a plan fails?",
+      answers: [
+        { text: "Stay calm and try another route", character: "Batman" },
+        { text: "Adapt with speed and improvisation", character: "Nightwing" },
+        { text: "Make chaos look intentional", character: "The Joker" },
+        { text: "Laugh and try something fun", character: "Harley Quinn" }
+      ]
+    },
+    {
+      text: "Choose a team role.",
+      answers: [
+        { text: "Strategist", character: "Lex Luthor" },
+        { text: "Protector", character: "Superman" },
+        { text: "Magic expert", character: "Zatanna" },
+        { text: "Agile and independent agent", character: "Nightwing" }
+      ]
+    },
+    {
+      text: "Which place is most exciting to you?",
+      answers: [
+        { text: "A peaceful garden", character: "Poison Ivy" },
+        { text: "A moonlit rooftop", character: "Catwoman" },
+        { text: "A distant planet", character: "Starfire" },
+        { text: "A city full of surprises", character: "Nightwing" }
+      ]
+    },
+    {
+      text: "Pick a motto.",
+      answers: [
+        { text: "Hope lights the way", character: "Superman" },
+        { text: "Stay curious and independent", character: "Catwoman" },
+        { text: "Friendship is our greatest strength", character: "Starfire" },
+        { text: "Fairness comes first", character: "Wonder Woman" }
+      ]
+    },
+    {
+      text: "What would make the perfect free afternoon?",
+      answers: [
+        { text: "Training a new skill", character: "Nightwing" },
+        { text: "Reading about science and strategy", character: "Lex Luthor" },
+        { text: "Practicing magic tricks", character: "Zatanna" },
+        { text: "Hanging out with close friends", character: "Starfire" }
+      ]
+    },
+    {
+      text: "What is your ideal way to solve a problem?",
+      answers: [
+        { text: "Use a brilliant invention", character: "Lex Luthor" },
+        { text: "Outsmart everyone and disappear", character: "Catwoman" },
+        { text: "Leap into action and improvise", character: "Nightwing" },
+        { text: "Cast a clever spell", character: "Zatanna" }
+      ]
+    },
+    {
+      text: "Choose the party you would enjoy most.",
+      answers: [
+        { text: "An elegant masquerade", character: "Catwoman" },
+        { text: "A lively party with all my friends", character: "Starfire" },
+        { text: "An exclusive invitation-only gala", character: "Lex Luthor" },
+        { text: "A rooftop dance with acrobatics", character: "Nightwing" }
+      ]
+    }
+  ];
+  let questionActuelle = 0;
+  function afficherQuestion() {
+    const questionContainer = document.getElementById("question-container");
+    questionContainer.innerHTML = "";
+
+    if (questionActuelle < questions.length) {
+      const question = questions[questionActuelle];
+      const questionElement = document.createElement("p");
+      questionElement.textContent = question.text;
+      questionContainer.appendChild(questionElement);
+
+      question.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.addEventListener("click", () => {
+          scores[answer.character]++;
+          questionActuelle++;
+          afficherQuestion();
+        });
+        questionContainer.appendChild(button);
+      });
+    } else {
+      afficherResultat();
+    }
+  }
+  function afficherResultat() {
+    const resultDiv = document.getElementById("result");
+    const maxScore = Math.max(...Object.values(scores));
+    const tiedCharacters = Object.keys(scores).filter(character => scores[character] === maxScore);
+    const characterResult = tiedCharacters[Math.floor(Math.random() * tiedCharacters.length)];
+    if (characterResult && PERSONNAGES[characterResult]) {
+      const character = PERSONNAGES[characterResult];
+      const mottos = {
+        "Batman": "I am vengeance. I am the night.",
+        "Wonder Woman": "Fight for truth, justice, and love.",
+        "Starfire": "Friendship is the brightest kind of power.",
+        "The Joker": "Why so serious?",
+        "Superman": "Truth, justice, and a better tomorrow.",
+        "Harley Quinn": "Why fit in when you were born to stand out?",
+        "Nightwing": "Move forward. Keep hope alive.",
+        "Green Lantern": "In brightest day, in blackest night.",
+        "Zatanna": "A little magic can change everything.",
+        "Catwoman": "Life is too short to live on the straight path.",
+        "Lex Luthor": "The future belongs to those bold enough to take it.",
+        "Poison Ivy": "Protect nature. Let every seed grow."
+      };
+
+      resultDiv.textContent = "";
+
+      const description = document.createElement("strong");
+      description.textContent = character.description;
+      resultDiv.appendChild(description);
+
+      const motto = document.createElement("p");
+      motto.textContent = mottos[characterResult];
+      const mottoFonts = {
+        "Batman": "Georgia, serif",
+        "Wonder Woman": "Trebuchet MS, sans-serif",
+        "The Joker": "Comic Sans MS, cursive",
+        "Superman": "Impact, sans-serif",
+        "Harley Quinn": "Brush Script MT, cursive",
+        "Nightwing": "Arial Black, sans-serif",
+        "Green Lantern": "Courier New, monospace",
+        "Zatanna": "Lucida Handwriting, cursive",
+        "Catwoman": "Palatino Linotype, serif",
+        "Lex Luthor": "Times New Roman, serif",
+        "Poison Ivy": "Verdana, sans-serif"
+      };
+      motto.style.fontFamily = mottoFonts[characterResult];
+      motto.style.fontWeight = "bold";
+      motto.style.fontSize = "22px";
+      resultDiv.appendChild(motto);
+
+      const joke = document.createElement("p");
+      joke.textContent = character.joke;
+      resultDiv.appendChild(joke);
+
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = characterResult;
+      image.style.display = "block";
+      image.style.width = "500px";
+      image.style.maxWidth = "100%";
+      image.style.height = "auto";
+      image.style.margin = "16px auto 0";
+      resultDiv.appendChild(image);
+
+      document.body.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("${character.background || character.image}")`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundAttachment = "fixed";
+      document.body.style.backgroundRepeat = "no-repeat";
+    } else {
+      resultDiv.textContent = "No result found.";
+    }
+  }
+  
+  // Start the quiz when the page loads
+  const quizMusic = document.getElementById("quiz-music");
+  document.addEventListener("click", () => {
+    quizMusic.play().catch(() => {});
+  }, { once: true });
+  afficherQuestion();
+</script>
+</body>
+</html>
