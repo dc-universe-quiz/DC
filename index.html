@@ -5,19 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The DC Universe Quiz</title>
   <link rel="stylesheet" href="morethancss.css">
+  <link rel="icon" href="Dc.webp" type="image/webp">
+  <style>
+    .espace1 {
+      background: #dc2626;
+      color: #fff;
+      border: 2px solid #ffd400;
+      animation: flash-button 0.8s infinite alternate;
+    }
+
+    .espace3 {
+      background: #15803d;
+      color: #fff;
+      border: 2px solid #7cff00;
+      box-shadow: 0 0 12px #7cff00;
+    }
+
+    @keyframes flash-button {
+      0%, 55% {
+        background: #dc2626;
+        box-shadow: 0 0 4px #ffd400;
+      }
+      56%, 100% {
+        background: #ffd400;
+        color: #111;
+        box-shadow: 0 0 18px #fff200;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .espace1 { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <img src="logo.png" alt="DC Universe Quiz logo" width="250" height="190" style="mix-blend-mode: multiply; border-radius: 50%; object-fit: cover;">
+  </header>
   <h1> Welcome! </h1>
   <p>My name is Radia and on my website you can find out which hero or villain you are</p>
   <p>make a quiz about the DC universe or simply read my opinions!</p>
   <p>Have fun, starlight!</p>
   <a href="quiz.html" Target="_blank">
-    <img src="Untitled.webp?v=2" class="espace2"
-    alt="Start the Quiz" width="450" height="350">
+    <img src="Dc.webp" class="espace2"
+    alt="Green Lantern logo - Start the Quiz" width="450" height="350">
   </a>
   <a href="find out which character you are.html" Target="_blank">
-    <img src="dc.webp"
-    alt="find out which character you are" width="450" height="350">
+    <img src="Untitled.webp" class="espace4"
+    alt="The Flash's red circular emblem with a bold lightning bolt, representing speed and the character quiz" width="450" height="350">
   </a>
     <br>
   <a href="quiz.html" Target="_blank">
