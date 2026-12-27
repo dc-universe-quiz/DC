@@ -33,6 +33,62 @@
       }
     }
 
+    .quiz-options {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 450px;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .quiz-card a {
+      display: block;
+      width: 100%;
+    }
+
+    .quiz-card img {
+      display: block;
+      width: 100%;
+      height: 350px;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    .quiz-card button {
+      display: block;
+      margin: 12px auto 0;
+      cursor: pointer;
+    }
+
+    .quiz-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 80px;
+      width: 100%;
+    }
+
+    @media (max-width: 760px) {
+      .quiz-row {
+        gap: 32px;
+      }
+
+      .quiz-card img {
+        height: auto;
+        aspect-ratio: 450 / 350;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .espace1 { animation: none; }
     }
@@ -49,22 +105,31 @@
     <p>Take a quiz about the DC universe or simply read my opinions!</p>
     <p>Have fun, starlight!</p>
 
-    <nav aria-label="DC Universe quizzes">
-      <a href="quiz.html" target="_blank" rel="noopener noreferrer">
-        <img src="Dc.webp" class="espace2"
-          alt="Green Lantern logo - Start the Quiz" width="450" height="350">
-      </a>
-      <a href="find%20out%20which%20character%20you%20are.html" target="_blank" rel="noopener noreferrer">
-        <img src="Untitled.webp" class="espace4"
-          alt="The Flash's red circular emblem with a bold lightning bolt, representing the character quiz" width="450" height="350">
-      </a>
-      <br>
-      <a href="quiz.html" target="_blank" rel="noopener noreferrer">
-        <button type="button" class="espace1">Take the Quiz</button>
-      </a>
-      <a href="find%20out%20which%20character%20you%20are.html" target="_blank" rel="noopener noreferrer">
-        <button type="button" class="espace3">Which Character Are You?</button>
-      </a>
+    <nav class="quiz-options" aria-label="DC Universe quizzes">
+      <div class="quiz-row" style="display: flex; justify-content: center; align-items: flex-start; gap: 80px; flex-wrap: wrap; width: 100%;">
+        <div class="quiz-card" style="display: flex; flex-direction: column; align-items: center; margin: 0;">
+          <a href="quiz.html" target="_blank" rel="noopener noreferrer">
+            <img src="Dc.webp" class="espace4"
+              alt="DC Universe character quiz" width="450" height="350"
+              style="display: block; width: 450px; max-width: 100%; height: 350px; object-fit: cover;">
+          </a>
+          <button type="button" class="espace1"
+            style="display: block; margin: 12px auto 0;"
+            onclick="window.open('quiz.html', '_blank', 'noopener,noreferrer')">Take the Quiz</button>
+        </div>
+
+        <div class="quiz-card" style="display: flex; flex-direction: column; align-items: center; margin: 0;">
+          <a href="find%20out%20which%20character%20you%20are.html" target="_blank" rel="noopener noreferrer">
+            <img src="Untitled.webp" class="espace2"
+              alt="The Flash's red circular emblem with a bold lightning bolt, representing the character quiz"
+              width="450" height="350"
+              style="display: block; max-width: 100%; height: auto;">
+          </a>
+          <button type="button" class="espace3"
+            style="display: block; margin: 12px auto 0;"
+            onclick="window.open('find%20out%20which%20character%20you%20are.html', '_blank', 'noopener,noreferrer')">Which Character Are You?</button>
+        </div>
+      </div>
     </nav>
   </main>
 
